@@ -17,9 +17,46 @@ let miss=0; //ミス数
 let time=START_TIME; //残り時間
 let gameover=true;
 let timer=null;
+let highScore=0; //最高記録
 
 
 $(".result").hide();
+
+//ローカルストレージから最高記録を読み込む
+function loadHighScore(){
+    const saved = localStorage.getItem("typingHighScore");
+    if(saved){
+        highScore = parseInt(saved);
+    } else {
+        highScore = 0;
+    }
+    updateHighScoreDisplay();
+}
+
+//最高記録の表示を更新する
+function updateHighScoreDisplay(){
+    $("#highScoreValue").html(highScore);
+    $(".result .highScoreResult").html(highScore);
+}
+
+//ローカルストレージに最高記録を保存する
+function saveHighScore(){
+    localStorage.setItem("typingHighScore", highScore.toString());
+}
+
+//最高記録を更新する
+function updateHighScore(newScore){
+    if(newScore > highScore){
+        highScore = newScore;
+        saveHighScore();
+        updateHighScoreDisplay();
+        return true; //新記録
+    }
+    return false; //新記録ではない
+}
+
+//初期化時に最高記録を読み込む
+loadHighScore();
 
 //変数の初期化
 function init(){
@@ -81,6 +118,12 @@ $("#nyuryoku").on("input",()=>{
                     $(".result .miss").html(miss);
                     $(".result .missper").html((type==0?0:Math.floor(miss/type*10000)/100)+" %");
                     $(".result .result-rank").html(rank(score));
+                    
+                    //最高記録チェック
+                    const isNewRecord = updateHighScore(score);
+                    if(isNewRecord){
+                        showmessage("NEW!","red","50px","50px");
+                    }
 
                     $(".result").show();
                 }
@@ -152,6 +195,12 @@ $("#nyuryoku").on("input",()=>{
             $(".result .miss").html(miss);
             $(".result .missper").html((type==0?0:Math.floor(miss/type*10000)/100)+" %");
             $(".result .result-rank").html(rank(score));
+            
+            //最高記録チェック
+            const isNewRecord = updateHighScore(score);
+            if(isNewRecord){
+                showmessage("NEW!","red","50px","50px");
+            }
 
             $(".result").show();
         }

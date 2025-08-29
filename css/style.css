@@ -92,6 +92,14 @@ body {
   margin: 0;
   margin-top: 80px;
 }
+.menu .highScore {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+}
 
 .result {
   background-color: #FFD;
@@ -141,4 +149,6 @@ body {
 
 .under {
   border-bottom: 1px solid #000;
-}/*# sourceMappingURL=style.css.map */
+}
+
+/*# sourceMappingURL=style.css.map */
